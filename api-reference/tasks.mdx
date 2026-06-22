@@ -1,0 +1,31 @@
+---
+title: "Tasks API — Manage and Route Manual Outreach Actions"
+sidebarTitle: "Tasks"
+description: "List, inspect, skip, reopen, and reassign manual action items generated when a sequence reaches a step that requires human execution."
+---
+
+A **task** is a manual action item created when a sequence reaches a step that requires human execution — such as placing a phone call, sending a hand-crafted email, or connecting on LinkedIn. Tasks are assigned to a workspace user and appear in the Topo task queue until they are completed, skipped, or reassigned.
+
+The Tasks API lets you build custom task management workflows: sync pending tasks into your CRM or sales tooling, route tasks across your team, or track completion rates in external dashboards.
+
+<Note>
+  Read-only endpoints require the `tasks:read` scope. Mutation endpoints (skip, reopen, reassign) require `tasks:write`.
+</Note>
+
+## Task types
+
+| Type | Description |
+|---|---|
+| `CALL` | Place a phone call to the contact. |
+| `EMAIL_REPLY` | Send or review an email reply in an active email thread. |
+| `LINKEDIN_REPLY` | Reply to a LinkedIn conversation with the contact. |
+| `NEW_LEAD_REVIEW` | Review and approve or reject a new lead before outreach begins. |
+
+## Task statuses
+
+| Status | Description |
+|---|---|
+| `PENDING` | The task is open and waiting for action. |
+| `IN_PROGRESS` | The task has been opened by an assignee and is actively being worked. |
+| `COMPLETED` | The task has been carried out and marked as done. |
+| `SKIPPED` | The task was deliberately skipped without execution. |

@@ -1,0 +1,15 @@
+---
+title: "Contacts API: Read and Enrich Contact Data"
+sidebarTitle: "Contacts"
+description: "Retrieve, filter, and annotate contacts in your Topo workspace. Read profile fields and manage custom variables on contacts and their companies."
+---
+
+The Contacts API gives you read access to every person Topo has associated with your workspace, along with the ability to attach arbitrary key-value variables to a contact or its employer. Variables are the primary way to pass CRM data, lead scores, or personalization tokens into Topo's AI sequences.
+
+<Note>
+  All read endpoints require the `contacts:read` scope. Variable write and delete endpoints require `contacts:write`.
+</Note>
+
+<Note>
+  Each scope (`contact` or `company`) holds a maximum of **200 variables**. Setting a key's value to `null` clears the value but does not free its slot toward the limit. Use the delete-variable endpoint to fully remove a key.
+</Note>

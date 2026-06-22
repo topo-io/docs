@@ -1,0 +1,131 @@
+---
+title: "Authenticate Topo API Requests Using Scoped API Keys"
+sidebarTitle: "Authentication"
+description: "Create scoped API keys in your Topo workspace, then pass them as a Bearer token on every request. Learn available scopes and security best practices."
+---
+
+Every request to the Topo API must be authenticated with an API key. Keys are scoped to the exact permissions your integration needs, so you can grant read-only access to one key and full write access to another — all within the same workspace.
+
+## Create an API key
+
+<Steps>
+  <Step title="Open your workspace settings">
+    Navigate to **Settings → Developers → API Keys** in the Topo dashboard.
+  </Step>
+  <Step title="Create a new key">
+    Click **Create Key**, give it a descriptive name (e.g. `crm-sync-production`), and select the scopes your integration requires.
+  </Step>
+  <Step title="Copy and store the key securely">
+    Your key is shown **once** immediately after creation. Copy it to a secure secret store (such as your CI/CD secrets manager or a vault). Topo does not store the raw key value — if you lose it, you must rotate to a new one.
+  </Step>
+</Steps>
+
+<Warning>
+  API keys are only displayed once at creation time. Store your key in a secrets manager immediately — you cannot retrieve it again from the Topo dashboard.
+</Warning>
+
+## Pass the key in requests
+
+Include your API key as a Bearer token in the `Authorization` header of every request:
+
+```bash
+curl https://api.topo.io/v1/me \
+  -H "Authorization: Bearer topo_xxxxxxxxxxxx"
+```
+
+Requests without a valid `Authorization` header are rejected with a `401 Unauthorized` response before they reach any endpoint logic.
+
+## Available scopes
+
+Scopes follow a `resource:action` naming convention. Grant only the scopes your integration actually uses.
+
+| Scope | What it allows |
+|---|---|
+| `contacts:read` | Read contacts in your workspace |
+| `contacts:write` | Create and update contacts |
+| `sequences:read` | Read sequences and enrollment status |
+| `sequences:write` | Enroll or remove contacts from sequences |
+| `contact_lists:read` | Read contact list definitions and memberships |
+| `contact_lists:write` | Create and manage contact lists |
+| `account_lists:read` | Read account list definitions and memberships |
+| `account_lists:write` | Create and manage account lists |
+| `activities:read` | Read the outreach activity stream |
+| `webhooks:read` | Read webhook subscriptions |
+| `webhooks:write` | Create, update, and delete webhook subscriptions |
+| `exclusions:read` | Read contact and company exclusion rules |
+| `exclusions:write` | Create and delete exclusion rules |
+| `tasks:read` | Read tasks in your workspace |
+| `tasks:write` | Create and update tasks |
+
+## Verify your key with GET /v1/me
+
+The `/v1/me` endpoint returns the identity and permissions of the calling key — useful for confirming your key is valid and that it carries the scopes you expect.
+
+```bash
+curl https://api.topo.io/v1/me \
+  -H "Authorization: Bearer topo_xxxxxxxxxxxx"
+```
+
+**Response**
+
+<ResponseField name="id" type="string (UUID)" required>
+  Unique identifier of the API key.
+</ResponseField>
+
+<ResponseField name="organization_id" type="string (UUID)" required>
+  The workspace this key belongs to.
+</ResponseField>
+
+<ResponseField name="name" type="string" required>
+  The human-readable name you gave this key at creation time.
+</ResponseField>
+
+<ResponseField name="key_prefix" type="string" required>
+  The leading characters of the raw key value — safe to display in logs or UIs to identify which key was used.
+</ResponseField>
+
+<ResponseField name="scopes" type="string[]" required>
+  List of permission scopes granted to this key.
+</ResponseField>
+
+<ResponseField name="created_at" type="string (ISO 8601)" required>
+  Timestamp of when the key was issued.
+</ResponseField>
+
+<ResponseField name="last_used_at" type="string (ISO 8601) | null" required>
+  Timestamp of the last request made with this key, or `null` if it has never been used.
+</ResponseField>
+
+**Example response**
+
+```json
+{
+  "id": "018f1a2b-3c4d-7e8f-9a0b-1c2d3e4f5a6b",
+  "organization_id": "018e9d8c-7b6a-7f5e-4d3c-2b1a0f9e8d7c",
+  "name": "crm-sync-production",
+  "key_prefix": "topo_xxxx",
+  "scopes": ["contacts:read", "contacts:write"],
+  "created_at": "2024-11-01T09:00:00Z",
+  "last_used_at": "2025-01-15T14:23:11Z"
+}
+```
+
+## Authentication error responses
+
+| HTTP status | `type` | When it occurs |
+|---|---|---|
+| `401 Unauthorized` | `UnauthorizedIssue` | The `Authorization` header is missing, malformed, or the key is invalid |
+| `403 Forbidden` | `UnauthorizedIssue` | The key is valid but does not have the required scope for this endpoint |
+
+See [Errors & Rate Limits](/api-reference/errors-rate-limits) for the full error response shape.
+
+## Security best practices
+
+<Tip>
+  **One key per integration.** Create a separate API key for each integration or deployment environment (e.g. `crm-sync-staging` vs `crm-sync-production`). This limits the blast radius if a key is compromised and makes it easier to audit usage.
+</Tip>
+
+- **Least privilege** — only request the scopes your integration needs. A read-only reporting tool should never have `write` scopes.
+- **Rotate regularly** — retire old keys and issue fresh ones periodically, or immediately after any suspected exposure.
+- **Never commit keys to source control** — use environment variables or a secrets manager to inject keys at runtime.
+- **Monitor `last_used_at`** — keys that haven't been used recently may be safe to revoke.

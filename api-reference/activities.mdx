@@ -1,0 +1,56 @@
+---
+title: "Activities API: Stream Engagement Events from Topo"
+sidebarTitle: "Activities"
+description: "Query every tracked outreach event in your Topo workspace — sent messages, opens, replies, hot leads, and LinkedIn events — via a paginated REST API."
+---
+
+The Activities API gives you a queryable, paginated log of every engagement event Topo records across your outreach sequences. Each activity carries a strongly-typed `payload` that describes exactly what happened — which contact it involved, which sequence it came from, what channel was used, and any event-specific metadata. The payload schema is the same discriminated union that Topo delivers to webhook subscribers, so you can build consistent pipelines whether you are polling or streaming.
+
+Activities are ideal for building custom reporting dashboards, syncing engagement history to a CRM, or auditing outreach behaviour without setting up a webhook endpoint.
+
+<Note>
+  All Activities endpoints require an API key with the **`activities:read`** scope.
+</Note>
+
+## Event types
+
+The `payload.type` field is always one of the following values. Topo may add new event types as additive changes within `/v1`; your code should handle unknown values gracefully rather than treating them as errors.
+
+| `type` value | What it means |
+|---|---|
+| `message.sent` | An email or LinkedIn message was sent to the contact. |
+| `message.opened` | The contact opened an email. |
+| `message.link_clicked` | The contact clicked a tracked link in an email. |
+| `message.replied` | The contact replied to a message. Includes a `metadata.reply_category` field (filled asynchronously — may be `null` immediately after delivery). |
+| `invitation.sent` | A LinkedIn connection request was sent. Includes `metadata.step_number`. |
+| `invitation.accepted` | The contact accepted a LinkedIn connection request. |
+| `hot_lead.created` | Topo's AI flagged the contact as a hot lead. |
+| `meeting.created` | A meeting was booked with the contact. |
+| `sequence.created` | A contact was enrolled into a sequence. |
+| `sequence.paused` | The sequence was paused. May include `metadata.paused_until` and `metadata.last_step_executed`. |
+| `sequence.resumed` | A paused sequence was resumed. |
+| `sequence.stopped` | The sequence was stopped early. Includes `metadata.stopped_reason` and `metadata.error_code`. |
+| `sequence.completed` | The sequence ran to completion. |
+| `task.created` | A manual task was created for the contact. |
+| `task.completed` | A manual task was marked complete. |
+| `task.skipped` | A manual task was skipped. |
+
+<Tip>
+  Use the `event_type` filter to pull only the events you care about — for example, `REPLIED` and `CREATED` events to drive CRM updates without fetching the entire activity stream.
+</Tip>
+
+## Polling for new activities
+
+The Activities API is well-suited to incremental polling patterns for CRM sync or custom reporting. A reliable approach:
+
+1. On first run, fetch activities with `sort_order=ASC` and store the `created_at` of the last item in your cursor.
+2. On subsequent runs, pass that cursor as `created_at_after` to retrieve only new events.
+3. Page through results using `has_more` until it is `false`.
+
+<Tip>
+  If you need real-time delivery instead of polling, use [Webhooks](/api-reference/webhooks) — Topo will push events to your endpoint within seconds of them occurring.
+</Tip>
+
+<Note>
+  The pagination envelope shape — `{ items, total_count, total_pages, has_more }` — is frozen by Topo's API stability policy. New response fields may be added additively; your client should ignore unknown fields.
+</Note>

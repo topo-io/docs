@@ -1,0 +1,108 @@
+---
+title: "Core Concepts: Topo Terminology and How It All Fits"
+sidebarTitle: "Core Concepts"
+description: "Understand every key term in Topo — from organizations and sequences to activities, hot leads, buying signals, and exclusions."
+---
+
+Before you dive deeper into Topo's features, it helps to understand the vocabulary. Every term below maps to something concrete you'll see in the product — knowing what each piece is and how it connects to the others makes configuration, troubleshooting, and integration significantly easier.
+
+## Workspace and team
+
+<CardGroup cols={2}>
+  <Card title="Organization" icon="building">
+    Your **Organization** is your team's shared workspace in Topo. Every user on your team belongs to the same organization, and all contacts, sequences, and settings live within it. You can have multiple members with different roles — **Owner**, **Admin**, or **Member** — each with appropriate access levels.
+  </Card>
+  <Card title="Users & Roles" icon="users">
+    **Users** are the people on your team who access Topo. Roles determine what they can change: Owners have full control, Admins can manage sequences and senders, and Members can run outreach but can't change organization-level settings.
+  </Card>
+</CardGroup>
+
+## Finding leads
+
+<CardGroup cols={2}>
+  <Card title="Lead Search" icon="magnifying-glass">
+    A **Lead Search** is how Topo finds your prospects. You describe your ideal customer — in natural language, with structured filters, or both — and Topo queries one or more data providers (LinkedIn, PeopleSearch, Exa) to build a list of matching contacts. Lead searches can run once or on a recurring schedule to continuously refill your sequence with fresh prospects.
+  </Card>
+  <Card title="Contact" icon="person">
+    A **Contact** is an individual prospect in your Topo workspace. Each contact record includes their name, email address, LinkedIn URL, job title, phone number, and location, along with their employer's name and domain. Contacts are shared across your organization — the same person won't be imported twice.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Company" icon="briefcase">
+    Every contact is associated with a **Company** record that captures the employer's domain, industry, headcount, and technology stack. Topo uses company data to power exclusion rules and buying signals.
+  </Card>
+</CardGroup>
+
+## Outreach engine
+
+<CardGroup cols={2}>
+  <Card title="Sequence Template" icon="list-check">
+    A **Sequence Template** is the top-level container for an outreach initiative in Topo. It bundles a target-audience description, one or more lead searches, and the master outreach playbook — the exact steps Topo will take for each contact (which messages to send, in what order, on what channel), the sending schedule (time windows, timezone, days of the week), and the daily lead target (how many new contacts to enroll per day). Think of it as a project: "Q3 Mid-Market SaaS Outreach" or "Enterprise CISO Outbound."
+  </Card>
+  <Card title="Sequence Step" icon="arrow-right">
+    A **Sequence Step** is a single action within a template. Steps come in four types:
+
+    - **Email** — send a personalized email
+    - **LinkedIn Message** — send a direct message on LinkedIn
+    - **LinkedIn Invite** — send a connection request, optionally with a note
+    - **Manual Task** — a reminder for you to take a human action (call, custom email)
+
+    Steps are spaced apart by configurable wait periods so your outreach feels natural rather than automated.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Sequence" icon="play">
+    A **Sequence** is a live outreach run for one specific contact. When Topo approves and enrolls a lead, it creates a sequence for that person based on the template — copying the steps, personalized message content, and schedule. You can see the current status of any sequence (Active, Paused, Waiting for Reply, Completed, etc.) and pause or stop it at any time.
+  </Card>
+  <Card title="Sender" icon="envelope">
+    A **Sender** is the email account or LinkedIn profile that Topo uses to deliver outreach on your behalf. Each sequence is assigned a sender, so replies come back to the right person on your team. You connect senders under **Settings → Senders**.
+  </Card>
+</CardGroup>
+
+## Actions and follow-up
+
+<CardGroup cols={2}>
+  <Card title="Task" icon="circle-check">
+    A **Task** is a manual action item generated when a sequence reaches a manual step. For example, a task might prompt you to "Call John at Acme Corp" or "Send a custom email to follow up on the LinkedIn invite." Tasks appear in your **Inbox & Tasks** view and must be marked complete before the sequence advances.
+  </Card>
+  <Card title="Inbox" icon="inbox">
+    Your **Inbox** collects all inbound replies from prospects — email and LinkedIn — in one place. You can read and respond to messages directly in Topo without switching between your email client and LinkedIn.
+  </Card>
+</CardGroup>
+
+## Engagement and signals
+
+<CardGroup cols={2}>
+  <Card title="Activity" icon="chart-line">
+    An **Activity** is any tracked event in Topo. Every time a message is sent, opened, clicked, or replied to, Topo logs an activity. The activity feed gives you a real-time view of what's happening across all your sequences, and it's the foundation for all engagement metrics and reporting.
+  </Card>
+  <Card title="Hot Lead" icon="fire">
+    A **Hot Lead** is a contact whose cumulative engagement score has crossed a configurable threshold — for example, they've opened your emails multiple times and clicked a link. Topo flags these contacts so you know exactly who to prioritize for a direct outreach or call. Hot leads appear prominently in your activity feed and can trigger Slack notifications.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Buying Signals" icon="signal">
+    **Buying Signals** are intent indicators that suggest a company or contact may be in-market right now. Topo monitors events like job changes (a new VP of Sales just joined), funding rounds (a company just raised a Series B), and technology adoption (a company just started using a competitor) and surfaces them alongside the relevant contact or company record.
+  </Card>
+  <Card title="Exclusions" icon="ban">
+    **Exclusions** are blocklist rules that prevent specific people or companies from receiving outreach. A **Contact Exclusion** blocks an individual by email address (and optionally LinkedIn URL). An **Account Exclusion** blocks an entire company domain — useful for current customers, competitors, or partners you never want to cold-outreach. Exclusions apply across every sequence in your organization.
+  </Card>
+</CardGroup>
+
+## Personalization
+
+<CardGroup cols={2}>
+  <Card title="AI Variables" icon="wand-magic-sparkles">
+    **AI Variables** are dynamic placeholders you can insert into message templates that the Topo AI resolves individually for each contact at send time. For example, an AI variable might generate a custom opening line referencing the contact's latest LinkedIn post or their company's recent funding announcement — making every message feel hand-written even at scale.
+  </Card>
+  <Card title="Sender Identity" icon="id-card">
+    A **Sender Identity** is a persona (display name and job title) that can be applied to a sequence template. It lets you send outreach "from" a particular role or brand voice without changing the underlying email account — useful when running outreach on behalf of a colleague or under a specific team identity.
+  </Card>
+</CardGroup>
+
+<Note>
+  All of the concepts above are also accessible through the [Topo Public API](/api-reference). Contacts, sequences, activities, and more can be read, created, paused, or stopped programmatically — making it straightforward to integrate Topo into your existing CRM workflow or data pipeline.
+</Note>

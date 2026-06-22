@@ -1,0 +1,29 @@
+---
+title: "Sequences API — Control Live Outreach Sequence Runs"
+sidebarTitle: "Sequences"
+description: "Read, pause, resume, and stop individual sequence runs. Each sequence tracks a single contact's progress through an outreach playbook."
+---
+
+A **sequence** is a live outreach run created for a single contact when they are enrolled in a sequence template. It executes each configured step — emails, LinkedIn messages, manual tasks — according to the template's schedule, and tracks the contact's current position and state. The Sequences API lets you monitor and control those runs programmatically: filter by status, pause runs during a sales blackout, or stop them cleanly when a deal is won or lost.
+
+<Note>
+  All Sequences endpoints require a valid API key. Read-only endpoints require the `sequences:read` scope; write operations (update, pause, resume, stop) require `sequences:write`.
+</Note>
+
+## Sequence statuses
+
+| Status | Description |
+|---|---|
+| `ACTIVE` | The sequence is running and steps will execute on schedule. |
+| `WAITING_FOR_LEAD` | Execution is paused and will resume automatically at a future time (e.g., honoring a `paused_until` value set via the pause endpoint). |
+| `WAITING_FOR_USER` | A manual step is pending — the sequence is blocked until a user completes or skips the task. |
+| `SUCCEEDED` | All steps completed successfully; the sequence has finished. |
+| `FAILED` | The sequence ended due to an internal error or unrecoverable delivery failure. |
+| `STOPPED_EARLY` | The sequence was deliberately terminated via the stop endpoint. |
+| `COMPLETED` | The sequence finished all available steps (terminal, same family as `SUCCEEDED`). |
+| `FOUND` | An intermediate state during lead processing before the sequence is fully activated. |
+| `REFUSED` | The contact was rejected at enrollment time and the sequence never started. |
+
+<Tip>
+  The terminal states are `SUCCEEDED`, `COMPLETED`, `FAILED`, and `STOPPED_EARLY`. Sequences in these states cannot be resumed.
+</Tip>

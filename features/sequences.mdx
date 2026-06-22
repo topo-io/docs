@@ -1,0 +1,191 @@
+---
+title: "Sequences: Automate Personalized Multi-Channel Outreach"
+sidebarTitle: "Sequences"
+description: "Understand how Topo sequences automate email and LinkedIn outreach for each contact, with AI-personalized messages and flexible step types."
+---
+
+Sequences are the heart of outreach in Topo. A **sequence template** is the top-level container for an outreach initiative — it bundles your target-audience definition, your lead searches, and the multi-channel playbook Topo will run for each enrolled contact. When a lead is approved, Topo creates a live **sequence** for that person — a planned series of messages and tasks that follows the template — so every contact gets their own personalized journey.
+
+## Sequence templates vs. sequences
+
+It helps to understand the distinction between these two concepts:
+
+<CardGroup cols={2}>
+  <Card title="Sequence template" icon="file-lines">
+    The top-level container and reusable playbook. It defines the target audience, the lead searches, the steps and their order, their timing, the sending schedule, and the daily lead target. You edit the template; the change applies to all future sequences created from it.
+  </Card>
+  <Card title="Sequence (instance)" icon="user-check">
+    A copy of the template created for one specific contact when they're enrolled. Topo personalizes the message content for that person at the moment of enrollment and tracks each step independently.
+  </Card>
+</CardGroup>
+
+## What a sequence template contains
+
+Each sequence template has three core ingredients:
+
+<CardGroup cols={3}>
+  <Card title="Target audience" icon="bullseye">
+    A natural-language description of who you want to reach, optionally refined with structured filters (industry, headcount, geography, technology stack, etc.).
+  </Card>
+  <Card title="Lead search(es)" icon="magnifying-glass">
+    One or more saved searches that surface contacts matching your audience. Searches can run once or on a recurring schedule.
+  </Card>
+  <Card title="Outreach playbook" icon="list-check">
+    The steps Topo runs for each enrolled contact, the schedule and timezone, and the controls that govern how fast and how carefully outreach proceeds.
+  </Card>
+</CardGroup>
+
+## Step types
+
+A sequence template can include four types of steps:
+
+<Accordion title="Email steps">
+  Automated emails sent from your connected email account. Each email step has a configurable delay from the previous step (e.g., "send 3 days after step 1") and a message template that Topo personalizes using the contact's data and any AI variables you've defined.
+
+  Email steps support full threading — follow-up emails appear as replies in the same thread, so the conversation looks natural in the recipient's inbox.
+</Accordion>
+
+<Accordion title="LinkedIn message steps">
+  Direct messages sent to a contact you're already connected with on LinkedIn. LinkedIn message steps require that a connection exists before the step runs. If no connection exists at execution time, Topo can skip or delay the step depending on your template settings.
+</Accordion>
+
+<Accordion title="LinkedIn invitation steps">
+  A connection request sent to the contact on LinkedIn, optionally accompanied by a personalized note. Use invitation steps early in a sequence to build the relationship before a direct message step later in the flow.
+</Accordion>
+
+<Accordion title="Manual steps">
+  Tasks assigned to you (or a teammate) that require a human action — a phone call, a handwritten note, or a manual email outside of automation. When a sequence reaches a manual step, Topo creates a task in your task queue and pauses the sequence until that task is marked complete.
+
+  Manual steps are useful for high-touch moments in your outreach where a personal touch matters more than automation.
+</Accordion>
+
+## Sequence template lifecycle
+
+A sequence template moves through the following statuses:
+
+| Status | Meaning |
+|---|---|
+| **Draft** | The template is being configured and is not enrolling new leads. |
+| **Running** | The template is active. Lead searches are running, leads are being enrolled, and sequences are sending. |
+| **Paused** | Outreach is temporarily suspended. Lead searches still run but no new enrollments or sends occur. |
+| **Completed** | The template has finished. No new leads are enrolled, but any sequences already in progress continue to their natural end. |
+| **Archived** | The template is hidden from default views but its data is preserved for reporting. |
+
+You can pause and resume a running template at any time from the template list or the template detail page. Pausing does not lose your place — sequences resume from where they left off.
+
+## Reviewing leads
+
+When approval mode is set to **Manual review**, surfaced leads appear in the **Leads** tab of the template under the **To review** sub-tab.
+
+<Steps>
+  <Step title="Open the To review queue">
+    Navigate to your sequence template and click **Leads**, then select the **To review** view.
+  </Step>
+  <Step title="Inspect the lead">
+    Each row shows the contact's name, job title, company, and a snapshot of any active buying signals. Click a row to open the lead drawer with full enriched data.
+  </Step>
+  <Step title="Approve or reject">
+    Click **Approve** to enroll the lead into the template's sequence, or **Reject** to exclude them. Rejected leads are not contacted and do not count against your daily target.
+  </Step>
+  <Step title="Bulk actions (optional)">
+    Use the checkbox column to select multiple leads and bulk-approve or bulk-reject them.
+  </Step>
+</Steps>
+
+<Note>
+  Rejected leads are added to your exclusion list and won't resurface in future searches for the same template. If you accidentally reject a lead, you can find them in the **Rejected** sub-tab and restore them.
+</Note>
+
+## Sequence statuses
+
+Each sequence instance (the live run for one contact) has a status that tells you exactly where it stands:
+
+| Status | Meaning |
+|---|---|
+| **Active** | The sequence is progressing normally. Steps are being sent according to the schedule. |
+| **Waiting for user** | The sequence has reached a manual step. A task has been created and the sequence won't advance until you complete or skip the task. |
+| **Waiting for lead** | The sequence is paused pending a condition on the contact — for example, waiting for a LinkedIn connection to be accepted before the next step can run. |
+| **Succeeded** | The contact replied with positive intent (interested, meeting booked, referral). The sequence is finished. |
+| **Completed** | All steps in the sequence have been executed and the sequence has reached its natural end without a positive reply. |
+| **Stopped early** | The sequence was manually stopped before all steps were sent, or was ended automatically because its parent template was stopped. |
+| **Failed** | The sequence ended due to an error — for example, an email bounced hard, a contact unsubscribed, or a sending account became unavailable. |
+
+## How AI personalizes messages
+
+Topo personalizes each outgoing message using a combination of:
+
+- **Contact data** — first name, job title, company, LinkedIn headline, and recent activity
+- **Company context** — industry, size, tech stack, news mentions, and funding history
+- **AI variables** — custom fields you define in the template (see below)
+- **Organizational context** — your company's ICP, value proposition, and competitor landscape
+
+When a sequence is created for a contact, Topo generates personalized content for each step. You can preview and edit the personalized copy in the sequence drawer before it sends.
+
+## AI variables
+
+AI variables are reusable personalization building blocks you define once in a template and apply across all sequences. For example:
+
+```
+{{personalized_opener}} 
+→ "I noticed [Company] recently launched a new product line — congrats on the momentum."
+
+{{pain_point_relevance}}
+→ "Given your team's focus on reducing churn, I thought our retention toolkit might be a good fit."
+```
+
+AI variables are generated fresh for each contact at enrollment time, using the contact's specific profile and your organizational context. You can define and manage AI variables in the template editor.
+
+## Stopping sequences early
+
+You can stop an individual sequence from the contact's sequence drawer at any time. This ends the sequence for that contact and moves it to **Stopped early** status. No further steps will send, but any manual tasks already in your queue remain until you dismiss them.
+
+To hold outreach for a contact temporarily without stopping their sequence entirely, complete or skip any pending manual task and let the sequence naturally advance — or pause the whole sequence template, which suspends all active sequences within it until the template is resumed.
+
+<Note>
+  Pausing a sequence template suspends all active sequences within it. Sequences resume from their next scheduled step once the template is set back to Running. This is the recommended approach when you need to pause outreach for your entire audience rather than a single contact.
+</Note>
+
+## Building a sequence template
+
+<Steps>
+  <Step title="Open Sequence Templates">
+    From the left navigation, go to **Sequence Templates** and click **New Template**.
+  </Step>
+  <Step title="Define your target audience">
+    Give your template a descriptive name and enter a targeting prompt (or apply structured filters) so Topo knows who to search for.
+  </Step>
+  <Step title="Add your first step">
+    Click **Add step** and choose the step type. For most outbound playbooks, start with an email step.
+  </Step>
+  <Step title="Write the message template">
+    Enter your message using Topo's template editor. Use `{{first_name}}`, `{{company}}`, and any AI variables you've defined to personalize content. The preview panel shows a sample render using a dummy contact.
+  </Step>
+  <Step title="Set the delay">
+    For each step after the first, set a delay from the previous step — for example, "wait 3 business days". Steps respect the template's sending schedule and timezone.
+  </Step>
+  <Step title="Repeat for each step">
+    Add as many steps as you need. Most effective sequences have 4–7 steps across a 2–3 week window.
+  </Step>
+  <Step title="Configure the schedule">
+    Under **Schedule settings**, choose the days and hours during which steps should execute, and set the daily leads target for new enrollments.
+  </Step>
+</Steps>
+
+<Tip>
+  A strong starting sequence for cold outreach: **Email → LinkedIn invitation (day 3) → Follow-up email (day 7) → LinkedIn message (day 10) → Final email (day 14)**. This gives you two channels of contact before you let the sequence close out naturally.
+</Tip>
+
+## Sequence template settings
+
+| Setting | Description |
+|---|---|
+| **Daily leads target** | Maximum new contacts to enroll per day |
+| **Lead approval mode** | Autopilot or manual review for new leads |
+| **Sending schedule** | Days and hours outreach is permitted |
+| **Timezone** | Timezone used for scheduling |
+| **LinkedIn behavior** | What to do if no LinkedIn connection exists when a LinkedIn step runs |
+| **Sender identity** | The name and job title to use when sending (useful for persona-based outreach) |
+
+## Sequence template analytics
+
+The **Overview** tab of each sequence template shows key metrics at a glance: leads found, leads contacted, messages sent, open rate, reply rate, and positive reply rate. Use these metrics to compare templates and iterate on your audience and messaging.

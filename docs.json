@@ -1,0 +1,121 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Topo",
+  "theme": "luma",
+  "colors": {
+    "primary": "#116ef5",
+    "light": "#7cb4fc"
+  },
+  "favicon": "https://media.brand.dev/d33ef4f7-1963-4f96-ae4a-a60485e68277.png",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/topo-io"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "core-concepts"
+            ]
+          },
+          {
+            "group": "Platform Features",
+            "pages": [
+              "features/lead-search",
+              "features/sequences",
+              "features/inbox-tasks",
+              "features/ai-agent",
+              "features/buying-signals"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/crm",
+              "integrations/email-senders",
+              "integrations/linkedin",
+              "integrations/browser-extension"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "settings/organization",
+              "settings/team-members",
+              "settings/exclusions",
+              "settings/ai-variables",
+              "settings/notifications"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/pagination-filtering",
+              "api-reference/errors-rate-limits"
+            ]
+          },
+          {
+            "group": "Contacts & Accounts",
+            "pages": [
+              "api-reference/contacts",
+              "api-reference/contact-lists",
+              "api-reference/account-lists",
+              "api-reference/exclusions"
+            ]
+          },
+          {
+            "group": "Sequences & Tasks",
+            "pages": [
+              "api-reference/sequences",
+              "api-reference/sequence-templates",
+              "api-reference/tasks"
+            ]
+          },
+          {
+            "group": "Events & Webhooks",
+            "pages": [
+              "api-reference/activities",
+              "api-reference/webhooks"
+            ]
+          }
+        ],
+        "openapi": "https://api.topo.io/openapi.json"
+      }
+    ]
+  },
+  "markdown": {
+    "schema": true
+  },
+  "api": {
+    "openapi": "https://api.topo.io/openapi.json",
+    "params": {
+      "expanded": "all"
+    },
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "defaults": "all",
+      "languages": [
+        "javascript",
+        "python"
+      ],
+      "prefill": true
+    }
+  }
+}

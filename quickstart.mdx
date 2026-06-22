@@ -1,0 +1,92 @@
+---
+title: "Quick Start: Run Your First Topo Outreach Sequence"
+sidebarTitle: "Quick Start"
+description: "Follow these five steps to connect a sender, create your first sequence template, approve leads, and start monitoring real engagement in Topo."
+---
+
+Getting your first sequence live in Topo takes just a few minutes. This guide walks you through every step — from creating your account to watching your first outreach land in a prospect's inbox. By the end you'll have a working sequence template with real leads enrolled.
+
+<Steps>
+  <Step title="Sign up or log in">
+    Head to [app.topo.io](https://app.topo.io) and create your account. If your team already has a Topo workspace, ask your admin to send you an invitation — you'll join the existing organization automatically so all contacts, sequences, and templates are shared with your teammates.
+
+    <Note>
+      Each user belongs to a single **Organization** (workspace). All contacts, sequences, and templates are shared across everyone in that organization.
+    </Note>
+  </Step>
+
+  <Step title="Connect a sender">
+    Topo sends outreach on your behalf through your own email account and/or LinkedIn profile. Before you can enroll any leads, you need to connect at least one sender.
+
+    1. Go to **Settings → Senders** in the left sidebar.
+    2. Click **Add Sender** and choose **Email** or **LinkedIn**.
+    3. Follow the OAuth prompts to authorize Topo to send on your behalf.
+    4. Once connected, your sender will appear with a green status indicator.
+
+    <Warning>
+      Make sure the email address or LinkedIn account you connect is the one you want prospects to see as the sender. You can connect multiple accounts and assign different ones to different sequence templates.
+    </Warning>
+  </Step>
+
+  <Step title="Create a sequence template">
+    A sequence template bundles a target-audience definition with the outreach steps Topo will run. Topo's AI uses your audience description to search for matching prospects automatically.
+
+    1. Click **Sequence Templates** in the left sidebar, then **New Template**.
+    2. Give your template a name (e.g., "Q3 – Mid-Market SaaS CTOs").
+    3. In the **Target Audience** field, describe your ideal prospect in plain language — for example:
+
+    ```text
+    CTOs and VPs of Engineering at B2B SaaS companies with 50–500 employees 
+    in the US, focused on developer tooling or infrastructure.
+    ```
+
+    4. Define your outreach steps (emails, LinkedIn messages, follow-ups) and your sending schedule.
+    5. Assign a **Sender** to the template, then click **Launch**.
+
+    <Tip>
+      Let the AI Agent draft the steps for you. On the template creation screen, click **Generate with AI** and Topo will draft a multi-step sequence tailored to your audience description.
+    </Tip>
+  </Step>
+
+  <Step title="Review and approve leads">
+    Once the template is launched, Topo begins searching for prospects that match your audience prompt. Depending on the template's **lead approval mode**, leads will either queue up for your review or be enrolled automatically.
+
+    1. Open your template and navigate to the **Leads** tab.
+    2. You'll see a list of prospects Topo has surfaced, each with their name, job title, company, and LinkedIn profile.
+    3. Click **Approve** to enroll a lead in the sequence, or **Reject** to skip them. You can also bulk-approve the entire list.
+    4. Approved leads immediately enter the sequence and will receive their first outreach message according to your sending schedule.
+
+    <Note>
+      You can switch between **Manual Review** mode (you approve every lead) and **Autopilot** mode (Topo enrolls matching leads automatically) at any time in the template settings. Autopilot is great once you've validated your audience targeting.
+    </Note>
+  </Step>
+
+  <Step title="Monitor the activity feed">
+    Once leads are enrolled, Topo tracks every interaction in real time. Head to the **Activity** section to see a live stream of events:
+
+    - **Sent** — a message was delivered
+    - **Opened** — a prospect opened your email
+    - **Clicked** — a prospect clicked a link in your email
+    - **Replied** — a prospect replied (inbound messages land in your **Inbox**)
+    - **Hot Lead** — a contact's engagement score crossed the threshold; time to prioritize them
+
+    Use the **Inbox & Tasks** view to action any manual follow-up tasks (calls, custom emails) that your sequence has scheduled, and to read and reply to inbound messages without leaving Topo.
+
+    <Tip>
+      Enable Slack notifications in **Settings → Integrations** to get a ping the moment a prospect becomes a hot lead or replies — so you never miss a warm conversation.
+    </Tip>
+  </Step>
+</Steps>
+
+## What's next?
+
+You're up and running. Here are a few places to go from here:
+
+<CardGroup cols={2}>
+  <Card title="Capture leads on the fly" icon="puzzle-piece" href="/integrations/browser-extension">
+    Install the **Topo browser extension** to save prospects directly from LinkedIn profiles and company websites. Saved contacts appear instantly in Topo, ready to be approved into any sequence — no copy-pasting required.
+  </Card>
+  <Card title="Integrate with your stack" icon="plug" href="/api-reference/introduction">
+    The **Topo Public API** lets you push contacts from your CRM, pause or stop sequences programmatically, and pull engagement data into your own dashboards. Check out the API Reference to explore available endpoints and authentication.
+  </Card>
+</CardGroup>

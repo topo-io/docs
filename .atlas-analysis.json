@@ -1,0 +1,140 @@
+{
+  "projectType": "saas",
+  "projectName": "Topo",
+  "projectDescription": "Topo is an AI-powered B2B outreach platform that automates lead discovery, personalized multi-channel sequencing (email + LinkedIn), and engagement tracking for sales teams.",
+  "theme": "luma",
+  "primaryColor": "#116ef5",
+  "lightColor": "#7cb4fc",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "core-concepts"
+            ]
+          },
+          {
+            "group": "Platform Features",
+            "pages": [
+              "features/campaigns",
+              "features/lead-search",
+              "features/sequences",
+              "features/inbox-tasks",
+              "features/ai-agent",
+              "features/buying-signals"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/crm",
+              "integrations/email-senders",
+              "integrations/linkedin",
+              "integrations/browser-extension"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "settings/organization",
+              "settings/team-members",
+              "settings/exclusions",
+              "settings/ai-variables",
+              "settings/notifications"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/pagination-filtering",
+              "api-reference/errors-rate-limits"
+            ]
+          },
+          {
+            "group": "Contacts & Accounts",
+            "pages": [
+              "api-reference/contacts",
+              "api-reference/contact-lists",
+              "api-reference/account-lists",
+              "api-reference/exclusions"
+            ]
+          },
+          {
+            "group": "Sequences & Tasks",
+            "pages": [
+              "api-reference/sequences",
+              "api-reference/sequence-templates",
+              "api-reference/tasks"
+            ]
+          },
+          {
+            "group": "Events & Webhooks",
+            "pages": [
+              "api-reference/activities",
+              "api-reference/webhooks"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AI-powered lead search and enrichment from LinkedIn, PeopleSearch, and Exa",
+    "Multi-channel outreach sequences (email + LinkedIn) with personalized AI messaging",
+    "Real-time activity feed and engagement tracking (opens, clicks, replies, hot leads)",
+    "Buying signals platform detecting job changes, funding, tech adoption, and first-party events",
+    "CRM integration (HubSpot) with bidirectional contact and company sync",
+    "Browser extension for one-click lead capture and agent chat from any webpage",
+    "AI assistant with organizational memory for personalized outreach recommendations",
+    "Tasks and manual steps for calls, manual emails, and custom follow-ups",
+    "Contact and account exclusion lists (blocklists) to prevent over-outreach",
+    "Public REST API v1 with webhook subscriptions for external integrations"
+  ],
+  "publicApiSurface": [
+    "GET /v1/contacts — list contacts",
+    "GET /v1/contacts/{contact_id} — get contact",
+    "GET/PATCH/DELETE /v1/contacts/{contact_id}/variables — manage custom contact variables",
+    "GET/POST /v1/contact-lists — list/create contact lists",
+    "GET/PATCH/DELETE /v1/contact-lists/{id} — manage a contact list",
+    "POST /v1/contact-lists/{id}/entries/batch — batch-add entries to a contact list",
+    "GET/POST /v1/account-lists — list/create account lists",
+    "GET/PATCH/DELETE /v1/account-lists/{id} — manage an account list",
+    "GET /v1/sequences — list sequence runs",
+    "GET /v1/sequences/{id} — get a sequence",
+    "PATCH /v1/sequences/{id} — update runtime variables",
+    "POST /v1/sequences/{id}/pause — pause a sequence",
+    "POST /v1/sequences/{id}/resume — resume a sequence",
+    "POST /v1/sequences/{id}/stop — stop a sequence",
+    "GET /v1/sequence-templates — list sequence templates",
+    "GET /v1/sequence-templates/{id} — get a sequence template",
+    "GET /v1/tasks — list tasks",
+    "GET /v1/tasks/{id} — get a task",
+    "GET /v1/tasks/{id}/messages — list task messages",
+    "POST /v1/tasks/{id}/skip — skip a task",
+    "POST /v1/tasks/{id}/reopen — reopen a task",
+    "PATCH /v1/tasks/{id}/assignee — reassign a task",
+    "GET /v1/activities — list activities/events",
+    "GET /v1/activities/{id} — get an activity",
+    "GET/POST /v1/webhooks — list/create webhook subscriptions",
+    "GET/PATCH/DELETE /v1/webhooks/{id} — manage a webhook subscription",
+    "POST /v1/webhooks/{id}/test — send a test delivery",
+    "GET/POST /v1/contact-exclusions — list/create contact exclusions",
+    "GET/PATCH/DELETE /v1/contact-exclusions/{id} — manage a contact exclusion",
+    "GET/POST /v1/account-exclusions — list/create account exclusions",
+    "GET/PATCH/DELETE /v1/account-exclusions/{id} — manage an account exclusion",
+    "GET /v1/me — get current API key info"
+  ]
+}

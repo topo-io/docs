@@ -1,0 +1,98 @@
+---
+title: "Manage Team Members, Roles, and Permissions in Topo"
+sidebarTitle: "Team Members"
+description: "Invite teammates, assign roles, manage permissions, and handle pending invitations for your Topo workspace from the Members settings page."
+---
+
+Team member management in Topo is straightforward — you invite people by email, assign them a role, and they get access to the parts of the platform appropriate to their responsibilities. Roles are designed so that sales reps can focus on running outreach while admins and owners retain control over workspace configuration and billing.
+
+<Note>
+  Only users with the **Owner** or **Admin** role can invite new members, change roles, or remove members from the workspace.
+</Note>
+
+## Roles and Permissions
+
+Topo uses three roles. Every member has exactly one role at a time.
+
+<CardGroup cols={3}>
+  <Card title="Owner" icon="crown">
+    Full access to everything in the workspace — including billing, plan management, and the ability to permanently delete the organization. There is typically one Owner per workspace.
+  </Card>
+  <Card title="Admin" icon="shield-check">
+    Can manage team members, configure sender accounts, set up integrations, and change all organization settings. Cannot access billing or delete the workspace.
+  </Card>
+  <Card title="Member" icon="user">
+    Can create and run sequence templates, build and manage their own sequences, and view shared templates. Cannot change organization settings or manage other users.
+  </Card>
+</CardGroup>
+
+| Permission | Owner | Admin | Member |
+|---|:---:|:---:|:---:|
+| Run sequence templates & sequences | ✅ | ✅ | ✅ |
+| View shared templates | ✅ | ✅ | ✅ |
+| Manage organization settings | ✅ | ✅ | ❌ |
+| Invite & remove members | ✅ | ✅ | ❌ |
+| Connect senders & integrations | ✅ | ✅ | ❌ |
+| Access billing & plan | ✅ | ❌ | ❌ |
+| Delete the workspace | ✅ | ❌ | ❌ |
+
+## Inviting a Team Member
+
+<Steps>
+  <Step title="Open the Members page">
+    Go to **Settings → Members** in the left sidebar.
+  </Step>
+  <Step title="Click Invite Member">
+    Select the **Invite Member** button in the top-right corner of the members list.
+  </Step>
+  <Step title="Enter the email address">
+    Type the email address of the person you want to invite. You can invite multiple people at once by entering additional email addresses on separate lines.
+  </Step>
+  <Step title="Assign a role">
+    Choose **Admin** or **Member** from the role dropdown. You can change this later.
+  </Step>
+  <Step title="Send the invitation">
+    Click **Send Invite**. Topo will send an email with a secure link the recipient must click to accept. The invite is valid for 7 days.
+  </Step>
+</Steps>
+
+<Tip>
+  If a teammate can't find the invitation email, ask them to check their spam folder. You can also resend the invite from the **Pending Invitations** section — see below.
+</Tip>
+
+## Changing a Member's Role
+
+1. Go to **Settings → Members**.
+2. Find the team member in the list and click the **⋯** menu next to their name.
+3. Select **Change Role**.
+4. Choose the new role and confirm.
+
+The change takes effect immediately. The member does not need to log out and back in.
+
+<Warning>
+  Demoting the only **Owner** to Admin is not allowed. If you need to transfer ownership, first promote another Admin to Owner, then change your own role.
+</Warning>
+
+## Removing a Member
+
+1. Go to **Settings → Members**.
+2. Click the **⋯** menu next to the member you want to remove.
+3. Select **Remove Member** and confirm the action.
+
+Removing a member immediately revokes their access to the workspace. Their historical activity (sent messages, completed sequences) is preserved. Any sequences they were running remain in place and can be reassigned to another sender.
+
+## Pending Invitations
+
+Invitations that haven't been accepted yet appear in the **Pending Invitations** section at the bottom of the Members page. From there you can:
+
+- **Resend** an invite to send a fresh email with a new expiration date.
+- **Revoke** an invite to cancel it before it's accepted.
+
+## Seat Limits
+
+Your plan includes a maximum number of seats (active team members). When you reach your seat limit:
+
+- The **Invite Member** button is disabled.
+- You'll see a notice explaining that your workspace has reached its member limit.
+
+To add more seats, go to **Settings → Billing** and upgrade your plan or purchase additional seats. Pending (unaccepted) invitations count against your seat limit, so revoke any outstanding invites you no longer need if you're close to the cap.

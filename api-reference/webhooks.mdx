@@ -1,0 +1,207 @@
+---
+title: "Webhooks API: Receive Real-Time Outreach Events in Topo"
+sidebarTitle: "Webhooks"
+description: "Create and manage webhook subscriptions so Topo pushes outreach engagement events to your endpoint in real-time — no polling required."
+---
+
+Webhooks let you receive outreach engagement events from Topo the instant they occur. When a tracked event happens in your workspace — a contact replies, a hot lead is created, a meeting is booked — Topo sends an HTTP `POST` to the URL you register, with a signed JSON payload describing the event.
+
+A webhook subscription defines which events you want to receive and where to receive them. You can optionally scope a subscription to events from specific sequence templates, keeping your integration focused on the templates that matter. Every delivery is signed with an HMAC-SHA256 signature so you can verify that requests genuinely originate from Topo.
+
+<Note>
+  **Reading** subscriptions requires the **`webhooks:read`** scope. **Creating, updating, deleting, and testing** subscriptions requires the **`webhooks:write`** scope.
+</Note>
+
+## Subscription status
+
+| Status | Behaviour |
+|---|---|
+| `ACTIVE` | Topo delivers matching events to the endpoint. |
+| `PAUSED` | Delivery is temporarily suspended. Events that arrive while paused are not queued — resume the subscription to start receiving new events again. |
+| `DISABLED` | The subscription has been administratively disabled. Set `status` to `ACTIVE` via `PATCH` to re-enable it. |
+
+## Event types
+
+Each subscription declares which event types it wants to receive. The `type` field in every delivered payload is the discriminator.
+
+| `type` value | What it means |
+|---|---|
+| `message.sent` | An email or LinkedIn message was sent to the contact. |
+| `message.opened` | The contact opened an email. |
+| `message.link_clicked` | The contact clicked a tracked link in an email. |
+| `message.replied` | The contact replied to a message. |
+| `invitation.sent` | A LinkedIn connection request was sent. |
+| `invitation.accepted` | The contact accepted a LinkedIn connection request. |
+| `hot_lead.created` | Topo's AI flagged this contact as a hot lead. |
+| `meeting.created` | A meeting was booked with the contact. |
+| `sequence.created` | A contact was enrolled into a sequence. |
+| `sequence.paused` | An active sequence was paused. |
+| `sequence.resumed` | A paused sequence was resumed. |
+| `sequence.stopped` | The sequence was stopped early. |
+| `sequence.completed` | The sequence ran to completion. |
+| `task.created` | A manual task was created for the contact. |
+| `task.completed` | A manual task was marked complete. |
+| `task.skipped` | A manual task was skipped. |
+
+<Note>
+  Topo may add new event types as additive changes within `/v1`. Your endpoint **must** accept and ignore unknown `type` values — do not return a non-`2xx` status just because you don't recognise an event type.
+</Note>
+
+## Webhook payload structure
+
+Every delivery is an HTTP `POST` with a JSON body. The payload is the same discriminated `OutboundWebhookEventPayload` object surfaced by the [Activities API](/api-reference/activities).
+
+```json
+{
+  "type": "hot_lead.created",
+  "organization_id": "01954b2e-0000-7000-aaaa-111111111111",
+  "person_id": "01954b2e-1111-7000-bbbb-222222222222",
+  "sequence_id": "01954b2e-2222-7000-cccc-333333333333",
+  "sequence_template_id": "01954b2e-3333-7000-dddd-444444444444",
+  "resource_type": "HOT_LEAD",
+  "channel": "EMAIL",
+  "message_id": null,
+  "hot_lead_id": "01954b2e-5555-7000-ffff-666666666666",
+  "calendar_event_id": null,
+  "task_id": null
+}
+```
+
+All field names are `snake_case`.
+
+### Delivery headers
+
+Every POST Topo sends includes these headers:
+
+| Header | Description |
+|---|---|
+| `Content-Type` | `application/json` |
+| `X-Topo-Signature` | HMAC-SHA256 hex digest of the raw request body, prefixed with `sha256=`. |
+| `X-Topo-Event-Type` | The `type` value of the payload (e.g. `hot_lead.created`). |
+
+## Verifying signatures
+
+Every delivery is signed. You should reject requests that fail signature verification to prevent spoofed events from affecting your system.
+
+The signature is computed as:
+
+```text
+HMAC-SHA256(key=<your_signing_secret>, message=<raw_request_body>)
+```
+
+Compare the result (hex-encoded, prefixed with `sha256=`) against the `X-Topo-Signature` header. Always compare using a constant-time equality function to prevent timing attacks.
+
+<Warning>
+  Always verify the signature **before** acting on a payload. Do not trust the `organization_id` in the body without first confirming the signature is valid.
+</Warning>
+
+<CodeGroup>
+```python Python
+import hashlib
+import hmac
+
+def verify_topo_signature(
+    raw_body: bytes,
+    signature_header: str,
+    secret: str,
+) -> bool:
+    """Return True if the request signature is valid."""
+    expected = "sha256=" + hmac.new(
+        secret.encode("utf-8"),
+        raw_body,
+        hashlib.sha256,
+    ).hexdigest()
+    return hmac.compare_digest(expected, signature_header)
+
+
+# Flask example
+from flask import Flask, request, abort
+
+app = Flask(__name__)
+WEBHOOK_SECRET = "whsec_••••••••••••••••"
+
+@app.route("/topo-events", methods=["POST"])
+def topo_webhook():
+    signature = request.headers.get("X-Topo-Signature", "")
+    if not verify_topo_signature(request.get_data(), signature, WEBHOOK_SECRET):
+        abort(401)
+
+    payload = request.get_json()
+    event_type = payload["type"]
+    # handle event_type ...
+    return "", 204
+```
+
+```javascript Node.js
+const crypto = require("crypto");
+
+/**
+ * Returns true if the request signature is valid.
+ * @param {Buffer} rawBody  - The raw (unparsed) request body.
+ * @param {string} signatureHeader - Value of the X-Topo-Signature header.
+ * @param {string} secret - Your webhook signing secret.
+ */
+function verifyTopoSignature(rawBody, signatureHeader, secret) {
+  const expected =
+    "sha256=" +
+    crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+  // Use timingSafeEqual to prevent timing attacks
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(signatureHeader, "utf8");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+// Express example
+const express = require("express");
+const app = express();
+const WEBHOOK_SECRET = "whsec_••••••••••••••••";
+
+app.post(
+  "/topo-events",
+  express.raw({ type: "application/json" }),
+  (req, res) => {
+    const signature = req.headers["x-topo-signature"] || "";
+    if (!verifyTopoSignature(req.body, signature, WEBHOOK_SECRET)) {
+      return res.status(401).send("Invalid signature");
+    }
+
+    const payload = JSON.parse(req.body);
+    const eventType = payload.type;
+    // handle eventType ...
+    res.status(204).send();
+  }
+);
+```
+</CodeGroup>
+
+<Tip>
+  Make your endpoint **idempotent**. In rare cases Topo may deliver the same event more than once (e.g. after a network timeout). Use the activity's `id` — available via the Activities API — to deduplicate if needed.
+</Tip>
+
+## Sequence template scoping
+
+By default a subscription receives events from every sequence template in your workspace. If you want to isolate events from a particular template — for example, routing events from your enterprise outbound template to a different CRM pipeline — set `sequence_template_ids` when creating or updating the subscription.
+
+A subscription with `sequence_template_ids` will only receive events where `payload.sequence_template_id` is in that list. Events from all other templates are silently ignored for that subscription.
+
+To remove scoping and receive events from all templates again, `PATCH` the subscription with `"sequence_template_ids": null`.
+
+## Webhook lifecycle
+
+```
+create (POST /v1/webhooks)
+   │
+   ▼
+ACTIVE ─── events delivered ──▶ PAUSED (PATCH status=PAUSED)
+   │                               │
+   │                               └──▶ ACTIVE (PATCH status=ACTIVE)
+   │
+   └──▶ DISABLED (administratively disabled)
+            │
+            └──▶ ACTIVE (PATCH status=ACTIVE)
+```
+
+<Note>
+  Topo's API stability policy guarantees the subscription object shape, pagination envelope, and event type discriminator values are frozen within `/v1`. New event types may be added additively — your integration should ignore unknown `type` values rather than treating them as errors.
+</Note>

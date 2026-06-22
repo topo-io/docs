@@ -1,0 +1,37 @@
+---
+title: "Exclusions API: Manage Outreach Blocklists"
+sidebarTitle: "Exclusions"
+description: "Block individual contacts or entire company domains from Topo outreach. Manage opt-outs, unsubscribes, and competitive accounts with time-bound or permanent exclusions."
+---
+
+Exclusions prevent Topo from sending outreach to specific people or companies, regardless of which sequences or lists they appear in. There are two separate resources: **contact exclusions** block an individual by email or LinkedIn URL, and **account exclusions** block an entire company domain. Both support permanent or time-limited exclusions and carry a structured reason code to help you report on and audit your blocklist.
+
+<Tip>
+  Connect your CRM's unsubscribe or opt-out webhook to the `POST /v1/contact-exclusions` endpoint to keep Topo's blocklist in sync automatically. No more manually maintaining a suppression list.
+</Tip>
+
+<Note>
+  Read endpoints require the `exclusions:read` scope. Create, update, and delete endpoints require `exclusions:write`.
+</Note>
+
+## Exclusion reasons
+
+Both contact and account exclusions carry a `reason` field. Valid values are:
+
+| Value | Description |
+|---|---|
+| `UNSUBSCRIBED` | Person or account has opted out. |
+| `CONTACT_REFUSED` | Contact explicitly asked not to be reached. |
+| `BOUNCED` | Email hard-bounced. |
+| `WRONG_PERSON` | Contact is not the right person at the company. |
+| `LEFT_COMPANY` | Contact has left the company. |
+| `BAD_TIMING` | Not a good time — revisit later. |
+| `OUT_OF_OFFICE` | Temporarily unavailable. |
+| `MEETING` | Already in progress with this contact. |
+| `INTERESTED` | Contact has expressed interest through another channel. |
+| `COMPETITOR` | Account is a direct competitor. |
+| `REFERRAL` | Came in through a referral channel; handle separately. |
+| `EXCLUDE_FROM_SEARCH` | Suppress from Topo's prospecting search. |
+| `EXCLUDE_FROM_CRM` | Imported CRM suppression. |
+| `OTHER` | None of the above. |
+| `UNKNOWN` | Reason not recorded. |
